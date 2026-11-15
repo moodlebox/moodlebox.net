@@ -5,7 +5,7 @@ authors:
   - Ralf Krause
 type: kb
 date: 2017-04-20
-lastmod: 2026-02-18
+lastmod: 2026-11-15
 description: Um das MoodleBox Disk-Image auf eine SD-Karte zu kopieren, laden Sie einfach den Raspberry Pi Imager herunter und folgen Sie diese Anweisungen.
 slug: disk-image-kopieren
 categories_weight: 4
@@ -29,6 +29,7 @@ Um das MoodleBox-Betriebssystem auf Ihre microSD-Karte zu kopieren, brauchen Sie
    - die Lokalisierungseinstellungen (Stadt, Zeitzone und Tastaturlayout),
    - einen Benutzernamen und ein Passwort ein, z.B. _moodlebox_ und _Moodlebox4$_,
    - optional die SSID und das Passwort Ihres lokalen WLAN-Netzwerks,
+   - lassen Sie alle Felder im Fenster __WLAN auswählen__ leer, ausser Sie möchten Ihre MoodleBox bewusst mit Ihrem lokalen WLAN-Netzwerk verbinden; in diesem Fall geben Sie die SSID und das Passwort Ihres lokalen WLAN-Netzwerks ein, __nicht__ die Access-Point-Einstellungen der MoodleBox,
    - aktivieren Sie SSH und klicken Sie auf das Optionsfeld __Passwort zur Authentifizierung verwenden__.
 1. Klicken Sie auf __Weiter__ zum Tab __Schreiben__, klicken Sie auf __Schreiben__, und wenn Sie aufgefordert werden, mit dem Löschen aller Daten auf der SD-Karte fortzufahren, Klicken Sie auf __Ich verstehe. Lösche und schreibe__.
    {{< figure src="rpi-imager-warning-de.png" alt="Warnung Raspberry Pi Imager" class="centered-image" width="700" >}}

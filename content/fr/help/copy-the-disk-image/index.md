@@ -4,7 +4,7 @@ authors:
   - Nicolas Martignoni
 type: kb
 date: 2017-04-17
-lastmod: 2026-02-18
+lastmod: 2026-11-15
 description: Pour copier l'image-disque MoodleBox sur une carte SD, il suffit de télécharger l'utilitaire Raspberry Pi Imager et de suivre ces instructions.
 slug: copier-limage-disque-sur-une-carte-sd
 categories_weight: 4
@@ -27,7 +27,7 @@ Pour copier le système MoodleBox sur votre carte microSD, on utilise le logicie
    - le nom d'hôte, par exemple _moodlebox_,
    - les réglages de localisation (ville, fuseau horaire, clavier)
    - un nom d'utilisateur et un mot de passe, par exemple _moodlebox_ et _Moodlebox4$_,
-   - optionnellement, le SSID et le mot de passe de votre réseau sans fil local,
+   - ne rien inscrire dans les champs de l'écran de personnalisation __Choisir le Wi-Fi__, à moins de vouloir connecter votre MoodleBox à votre réseau sans fil local ; dans ce cas, indiquer le SSID et le mot de passe de votre réseau sans fil local, __et non__ celui du point d'accès de la MoodleBox ;
    - activer SSH et cocher le bouton radio __Utiliser un mot de passe pour l'authentification__.
 1. Cliquer __Suivant__ vers l'onglet __Écriture__, cliquer sur le bouton __Écrire__ et lorsqu'il est demandé de continuer en supprimant toutes les données sur la carte SD, cliquer sur __Je comprends, effacer et écrire__.
    {{< figure src="rpi-imager-warning-fr.png" alt="Avertisssement Raspberry Pi Imager" class="centered-image" width="700" >}}
