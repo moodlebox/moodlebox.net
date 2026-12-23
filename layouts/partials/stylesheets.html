@@ -3,21 +3,21 @@
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.0/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-gH2yIJqKdNHPEq0n4Mqa/HGKIhSkIHeL5AyhkYV8i59U5AR6csBvApHHNl/vI1Bx" crossorigin="anonymous">
 <!-- Custom fonts and styles for this template -->
 {{ $cssOpts := (dict "enableSourceMap" false ) }}
-{{ $forkAwesomeCSS := resources.Get "css/fork-awesome.css" | toCSS $cssOpts | css.PostCSS }}
-{{ $fontsCSS := resources.Get "css/fonts.css" | toCSS $cssOpts | css.PostCSS }}
-{{ $moodleboxCSS := resources.Get "css/moodlebox.css" | toCSS $cssOpts | css.PostCSS }}
-{{ $syntaxCSS := resources.Get "css/syntax.css" | toCSS $cssOpts | css.PostCSS }}
-{{ $customCSS := resources.Get "css/custom.css" | toCSS $cssOpts | css.PostCSS }}
-{{ $carouselCSS := resources.Get "css/carousel.css" | toCSS $cssOpts | css.PostCSS }}
-{{ $lightboxCSS := resources.Get "css/lightbox.css" | toCSS $cssOpts | css.PostCSS }}
-{{ $galleryCSS := resources.Get "css/gallery.css" | toCSS $cssOpts | css.PostCSS }}
+{{ $forkAwesomeCSS := resources.Get "css/fork-awesome.css" | css.Sass $cssOpts }}
+{{ $fontsCSS := resources.Get "css/fonts.css" | css.Sass $cssOpts }}
+{{ $moodleboxCSS := resources.Get "css/moodlebox.css" | css.Sass $cssOpts }}
+{{ $syntaxCSS := resources.Get "css/syntax.css" | css.Sass $cssOpts }}
+{{ $customCSS := resources.Get "css/custom.css" | css.Sass $cssOpts }}
+{{ $carouselCSS := resources.Get "css/carousel.css" | css.Sass $cssOpts }}
+{{ $lightboxCSS := resources.Get "css/lightbox.css" | css.Sass $cssOpts }}
+{{ $galleryCSS := resources.Get "css/gallery.css" | css.Sass $cssOpts }}
 {{ if hugo.IsProduction }}
-  {{ $forkAwesomeCSS = $forkAwesomeCSS | minify | fingerprint | resources.PostProcess }}
-  {{ $fontsCSS = $fontsCSS | minify | fingerprint | resources.PostProcess }}
-  {{ $moodleboxCSS = $moodleboxCSS | minify | fingerprint | resources.PostProcess }}
-  {{ $syntaxCSS = $syntaxCSS | minify | fingerprint | resources.PostProcess }}
-  {{ $customCSS = $customCSS | minify | fingerprint | resources.PostProcess }}
-  {{ $carouselCSS = $carouselCSS | minify | fingerprint | resources.PostProcess }}
+  {{ $forkAwesomeCSS = $forkAwesomeCSS | minify | fingerprint }}
+  {{ $fontsCSS = $fontsCSS | minify | fingerprint }}
+  {{ $moodleboxCSS = $moodleboxCSS | minify | fingerprint }}
+  {{ $syntaxCSS = $syntaxCSS | minify | fingerprint }}
+  {{ $customCSS = $customCSS | minify | fingerprint }}
+  {{ $carouselCSS = $carouselCSS | minify | fingerprint }}
   <link href="{{ $forkAwesomeCSS.Permalink }}" integrity="{{ $forkAwesomeCSS.Data.Integrity }}" rel="stylesheet">
   <link href="{{ $fontsCSS.Permalink }}" integrity="{{ $fontsCSS.Data.Integrity }}" rel="stylesheet">
   <link href="{{ $moodleboxCSS.Permalink }}" integrity="{{ $moodleboxCSS.Data.Integrity }}" rel="stylesheet">
@@ -25,10 +25,10 @@
   <link href="{{ $customCSS.Permalink }}" integrity="{{ $customCSS.Data.Integrity }}" rel="stylesheet">
   <link href="{{ $carouselCSS.Permalink }}" integrity="{{ $carouselCSS.Data.Integrity }}" rel="stylesheet">
   {{ if or (.HasShortcode "gallery") (.HasShortcode "figure") }}
-    {{ $lightboxCSS = $lightboxCSS | minify | fingerprint | resources.PostProcess }}
+    {{ $lightboxCSS = $lightboxCSS | minify | fingerprint }}
     <link href="{{ $lightboxCSS.Permalink }}" integrity="{{ $lightboxCSS.Data.Integrity }}" rel="stylesheet">
     {{ if .HasShortcode "gallery" }}
-      {{ $galleryCSS = $galleryCSS | minify | fingerprint | resources.PostProcess }}
+      {{ $galleryCSS = $galleryCSS | minify | fingerprint }}
       <link href="{{ $galleryCSS.Permalink }}" integrity="{{ $galleryCSS.Data.Integrity }}" rel="stylesheet">
     {{ end }}
   {{ end }}

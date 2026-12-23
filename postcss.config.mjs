@@ -1,4 +1,5 @@
-const purgeCSSPlugin = require('@fullhuman/postcss-purgecss');
+import autoprefixer from 'autoprefixer';
+import purgeCSSPlugin from '@fullhuman/postcss-purgecss';
 
 const purgecss = purgeCSSPlugin({
   content: ['./hugo_stats.json'],
@@ -14,8 +15,9 @@ const purgecss = purgeCSSPlugin({
   safelist: []
 });
 
-module.exports = {
+export default {
   plugins: [
     process.env.HUGO_ENVIRONMENT !== 'development' ? purgecss : null,
+    autoprefixer,
   ]
 };

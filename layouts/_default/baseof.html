@@ -32,7 +32,7 @@
   <link rel="canonical" href="{{ .Permalink }}">
   {{ partial "hreflang.html" . }}
   {{ partial "seo/metadata.html" . }}
-  {{ block "stylesheets" . }}{{ partial "stylesheets.html" . }}{{ end }}
+  {{ block "stylesheets" . }}{{ with (templates.Defer (dict "key" "global")) }}{{ partial "stylesheets.html" . }}{{ end }}{{ end }}
   <script src="https://cdn.jsdelivr.net/npm/lunr@2.3.9/lunr.min.js" integrity="sha256-DFDZACuFeAqEKv/7Vnu1Tt5ALa58bcWZegGGFNgET8g=" crossorigin="anonymous"></script>
   {{ if hugo.IsServer }}
     {{ $lunrStemmerJS := resources.Get "js/lunr.stemmer.support.js" }}
